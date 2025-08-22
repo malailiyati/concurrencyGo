@@ -17,13 +17,6 @@ func SendMessage(ch chan<- Text, name, message string) {
 	}
 }
 
-// func NewText(name, text string) *Text {
-// 	return &Text{
-// 		NamaPengirim: name,
-// 		IsiPesan:     text,
-// 	}
-// }
-
 func Board(ch <-chan Text, wg *sync.WaitGroup) {
 	defer wg.Done()
 	for msg := range ch {
